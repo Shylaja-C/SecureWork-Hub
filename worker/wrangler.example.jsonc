@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "securework-hub-dev-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 }
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "securework-hub-dev-db",
+    "database_id": "<SET_FROM_CLOUDFLARE_D1_DATABASE>"
+  }],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "securework-hub.cloudflareaccess.com",
+    "ACCESS_AUD": "<SET_FROM_CLOUDFLARE_ACCESS_APPLICATION>"
+  }
+}
