@@ -149,7 +149,7 @@ export default {
         if(["POST","PATCH","DELETE","PUT"].includes(request.method)){
           if(request.headers.get("Origin")!==url.origin)return json({error:"Cross-origin request rejected."},403);
           const length=Number(request.headers.get("Content-Length")||0);
-          if(length>15000)return json({error:"Request body is too large."},413);
+          if(length>50000)return json({error:"Request body is too large."},413);
         }
         return await handleApi(request,url,env,claims,owner);
       }
