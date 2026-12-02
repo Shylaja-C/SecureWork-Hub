@@ -1,0 +1,9 @@
+# Template only. Never commit real Tunnel credentials or account details.
+# Save a private copy as ~/.cloudflared/config.yml and replace placeholders locally.
+tunnel: <TUNNEL-ID>
+credentials-file: /home/<user>/.cloudflared/<TUNNEL-ID>.json
+
+ingress:
+  - hostname: app.example.com
+    service: http://localhost:8080
+  - service: http_status:404
