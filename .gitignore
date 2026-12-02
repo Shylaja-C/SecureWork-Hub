@@ -1,0 +1,25 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare credentials and local state
+.cloudflared/
+.wrangler/
+cert.pem
+*-credentials.json
+*.pem
+*.key
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local logs and backups
+*.log
+*.bak
+*.tmp
