@@ -1,50 +1,47 @@
 # SecureWork Hub
 
-A static, responsive organisation workspace prototype with a Cloudflare Zero Trust access concept and an enhanced private-notes interface.
+A responsive organisation workspace prototype protected by Cloudflare Zero Trust.
 
-> **Demo only:** this repository contains synthetic sample content. Do not enter or commit real company-confidential information. Notes and activity data are stored in the current browser's `localStorage`; they are not encrypted or shared between employees.
+## Development deployment
 
-## Run locally
+- App: https://securework-hub-dev-api.shylajac524.workers.dev
+- Git branch: `development/securework-hub`
+- Runtime: Cloudflare Worker
+- Database: dedicated Cloudflare D1 database in APAC
+- Access: separate Cloudflare Access application with the existing approved-identity allowlist
 
-From this repository root:
+The current production website, production Workers, production D1 database, and production Access application were not changed by this development deployment.
+
+## Features
+
+- Dashboard, sample announcements, task board, and synthetic team directory.
+- Private notes with create/edit, categories, classification labels, search, sorting, pin/favourite, archive, trash, restore, and permanent delete.
+- Responsive layout and light/dark theme.
+- Notes are stored in D1 and scoped server-side to a SHA-256 hash of the authenticated Cloudflare Access subject.
+- Audit events record note actions without storing the user's email address.
+- The Worker verifies the Cloudflare Access JWT signature, issuer, audience, and expiry before serving the app or API.
+- Same-origin write checks, bounded input sizes, prepared SQL statements, and security response headers.
+
+## Local static preview
+
+The app is deployed as a single Worker that serves the files in `app/` and exposes the API under `/api`. The deployed Worker bundles the current `app/index.html`, `app/style.css`, and `app/app.js` contents into `worker/worker.js`. When editing frontend files, regenerate the embedded copies in `worker/worker.js` before deploying a new Worker version.
+
+A static local preview can be started with:
 
 ```bash
 python3 -m http.server 8080 --directory app
 ```
 
-Open `http://localhost:8080`.
+The private notes API requires a valid Cloudflare Access JWT and therefore does not operate from the static local preview.
 
-When the Cloudflare Access identity endpoint is unavailable (for example, on localhost), the app uses a clearly marked demo identity. When deployed behind Access, it attempts to read `/cdn-cgi/access/get-identity` for display.
+## Security boundaries and limitations
 
-## Included features
+- Cloudflare Access is the edge identity gate; the Worker independently validates the signed Access JWT.
+- D1 ownership is enforced using a one-way hash of the JWT subject. A user can only list or mutate records owned by that identity.
+- Classification labels are descriptive only; they do not enforce data-handling policy or grant access to other users.
+- Tasks, announcements, and theme preference are sample browser-local data. Do not store confidential information in them.
+- The current app does not provide shared team notes, role-based administration, file attachments, end-to-end encryption, automated backup/restore, retention controls, or a formal incident-response process.
+- Do not store regulated or highly sensitive company information until the organisation has reviewed its data classification, retention, backup, and compliance requirements.
 
-- Dashboard, announcements, task board, team directory, and document list with synthetic demo data.
-- Private notes: create/edit, categories, visual classification labels, search, filters, sorting, pin/favourite, archive, trash, restore, and permanent delete.
-- Responsive layout, light/dark theme, idle-session warning, and basic browser-side activity display.
-- Cloudflare Tunnel configuration template with placeholders only.
-
-## Security boundaries
-
-- Cloudflare Access protects entry only when the hostname is correctly configured behind an Access application and policy.
-- Configure approved identities, deny-by-default access, and MFA in Cloudflare Access. Do not rely on this frontend to authenticate users.
-- Frontend role checks are not security controls. This demo intentionally does not grant admin privileges in browser code.
-- Notes, tasks, and audit events are browser-local `localStorage` data. Classification labels are visual only. There is no backend authorization, encryption-at-rest, central database, secure team sharing, or tamper-resistant audit trail.
-- Do not store real confidential company data in this prototype.
-
-See [SECURITY.md](SECURITY.md) before contributing or deploying.
-
-## Cloudflare Tunnel template
-
-`cloudflared-config.example.yml` is a template only. Replace the hostname and local service for a separate staging environment. Keep actual Tunnel credentials, `cert.pem`, account identifiers, and production hostnames out of Git.
-
-## Safe development and deployment
-
-1. Keep the currently deployed production Cloudflare project unchanged.
-2. Develop on a separate Git branch and use a separate staging hostname/project.
-3. Configure Cloudflare Access for staging with explicit allow policies and MFA.
-4. For real multi-user notes, add a Cloudflare Worker/API and a database such as D1. Enforce identity and per-record permissions server-side on every request.
-5. Add backend audit events, backup/restore, retention, and secure file handling before production use.
-6. Test approved and rejected identities, logout, mobile layout, and failure cases.
-7. Review staging behaviour before any production promotion.
-
-**No production Cloudflare deployment is performed by this repository setup.**
+See [SECURITY.md](SECURITY.md) before contributing.
+See [worker/schema.sql](worker/schema.sql) for the D1 schema and [worker/wrangler.example.jsonc](worker/wrangler.example.jsonc) for a placeholder-only config example.
