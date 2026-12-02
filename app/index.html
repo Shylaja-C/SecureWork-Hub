@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SecureWork Hub demonstration workspace">
+  <meta name="theme-color" content="#101c34">
+  <title>SecureWork Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">✦</span> SecureWork Hub</div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <button class="active" data-page="dashboard">◫ &nbsp; Overview</button>
+      <button data-page="notes">▤ &nbsp; Private notes</button>
+      <button data-page="tasks">✓ &nbsp; Tasks</button>
+      <button data-page="announcements">◉ &nbsp; Announcements</button>
+      <button data-page="team">♧ &nbsp; Team directory</button>
+      <button data-page="security">◇ &nbsp; Security centre</button>
+    </nav>
+    <div class="sidebar-foot">Demo workspace<br>Cloudflare Access should be configured at the edge.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+      <h1 id="page-title">Overview</h1>
+      <span class="topbar-spacer"></span>
+      <span class="identity" id="identity-label">Demo mode</span>
+      <button class="icon-button" id="theme-toggle" aria-label="Toggle colour theme">◐</button>
+      <a class="button" href="/cdn-cgi/access/logout">Sign out</a>
+    </header>
+    <section id="view" aria-live="polite"></section>
+  </main>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
