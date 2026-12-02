@@ -15,7 +15,7 @@
     "database_id": "<SET_FROM_CLOUDFLARE_D1_DATABASE>"
   }],
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "securework-hub.cloudflareaccess.com",
+    "ACCESS_TEAM_DOMAIN": "<YOUR_CLOUDFLARE_ACCESS_TEAM_DOMAIN>",
     "ACCESS_AUD": "<SET_FROM_CLOUDFLARE_ACCESS_APPLICATION>"
   }
 }
